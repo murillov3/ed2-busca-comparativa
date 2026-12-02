@@ -141,22 +141,35 @@ int arvb_altura(const ArvoreB *a) {
 
 /* ===================== DESAFIO (BÔNUS) ===================== */
 
+/* ===================== DESAFIO (BÔNUS) ===================== */
+
 static int conta_faixa(NoB *x, int ini, int fim) {
     int total = 0;
     int i;
 
     for (i = 0; i < x->n; i++) {
+        /* filho[i] só tem chaves < chave[i]: vale descer se chave[i] > ini */
         if (!x->folha && x->chave[i] > ini)
             total += conta_faixa(x->filho[i], ini, fim);
 
+        /* passou do fim: as chaves seguintes e os filhos à direita não interessam */
         if (x->chave[i] > fim)
             return total;
 
         if (x->chave[i] >= ini)
             total++;
     }
+
+    /* último filho: só chega aqui se todas as chaves do nó são <= fim */
     if (!x->folha)
         total += conta_faixa(x->filho[x->n], ini, fim);
 
     return total;
+}
+
+int arvb_conta_faixa(const ArvoreB *a, int ini, int fim) {
+    if (ini > fim || a->raiz == NULL)
+        return 0;
+
+    return conta_faixa(a->raiz, ini, fim);
 }
